@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.sikobarlabs.matriks'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.sikobarlabs.matriks"
+        // minSdk 24 (Android 7.0+) dipilih karena WebView system mulai App Android 7
+        // sudah berbasis Chromium modern yang updatable terpisah dari OS (Google WebView),
+        // sehingga mendukung ES6 (arrow function, template literal, const/let) dan CSS Grid
+        // yang dipakai penuh di index.html. Di Android 5-6, WebView lawas akan membuat
+        // halaman blank/rusak karena JS error.
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            // Build debug: cukup untuk install langsung di HP tanpa perlu signing key terpisah,
+            // Android otomatis menandatangani dengan debug keystore bawaan.
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
