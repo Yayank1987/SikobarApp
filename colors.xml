@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet warna disamakan dengan token system index.html (Sikobar Matriks — Professional Navy Edition) -->
+    <color name="ink">#0F1629</color>
+    <color name="paper">#F4F6FB</color>
+    <color name="amber">#C9A84C</color>
+    <color name="soil">#1E3A8A</color>
+    <color name="bean_green">#0D7377</color>
+</resources>
